@@ -1,0 +1,19 @@
+name: euflux_ssm
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - xarray
+  - netcdf4
+  - scipy
+  - matplotlib
+  - contextily
+  - ipython
+  - jupyterlab
+  - ipympl
+  - pytest
+  - pip
+  - pip:
+      - -e .
