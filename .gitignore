@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Jupyter / R
+.ipynb_checkpoints/
+.Rhistory
+
+# Data and results (large, regenerated)
+*.nc
+data/
+results/
+*.gif
