@@ -3,7 +3,7 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-from meta import add_metadata, unit
+from .meta import add_metadata, unit
 
 def transect_flux(grid, transect_components, geometry):
     transect_elements = transect_components['te']

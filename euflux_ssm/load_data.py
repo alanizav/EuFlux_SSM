@@ -7,7 +7,7 @@ import netCDF4 as nc
 import numpy as np
 import xarray as xr
 
-from classes import hydRun
+from .classes import hydRun
 
 def retrieve_data(resolution='low', hindcast='hyd', year=2023, day=1, save_path='.', return_path=False):  
     if day > 0 and day < 367:

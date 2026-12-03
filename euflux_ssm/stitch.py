@@ -8,11 +8,11 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-from build import extract_transect, transect_geometry
-from classes import WQMRun, hydRun
-from flux import flux_direction, tracer_flux, transect_flux
-from load_data import retrieve_data
-from meta import add_metadata, unit
+from .build import extract_transect, transect_geometry
+from .classes import WQMRun, hydRun
+from .flux import flux_direction, tracer_flux, transect_flux
+from .load_data import retrieve_data
+from .meta import add_metadata, unit
 
 def stitch_files(runs, hindcast):
     if hindcast == 'hyd':
