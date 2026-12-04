@@ -116,7 +116,7 @@ def run_transect(grid, transect_nodes, name='default', tracers=None, wqm=None,
     for tr, out in tracer_results.items():
         pieces.append(out['ds'].rename({v: f'{tr}_{v}' for v in ('fc', 'fpl', 'tf')}))
 
-    ds = xr.merge(pieces, combine_attrs='drop')
+    ds = xr.merge(pieces, combine_attrs='drop', join='outer')
     ds = add_metadata(ds, {'name': name, 'description': 'transect run', 'tracers': ', '.join(tracers)})
     for tr, out in tracer_results.items():
         for v in ('fc', 'fpl', 'tf'):

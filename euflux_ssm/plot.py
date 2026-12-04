@@ -106,9 +106,9 @@ def plot_netflux(data, tracer=None, name=None, save_path=None, window=None, kind
     Pass tracer= to plot a tracer instead of water volume. inflow/outflow switch those lines off."""
     attrs = data.attrs
     p = '' if tracer is None else f'{tracer}_'
-    for v in (f'{p}netflow', f'{p}inflow', f'{p}outflow'):
+    for v in (f'{p}netflux', f'{p}influx', f'{p}outflux'):
         if v not in data:
-            available = [x[:-8] for x in data.data_vars if x.endswith('_netflow')]
+            available = [x[:-8] for x in data.data_vars if x.endswith('_netflux')]
             raise ValueError(f"{v!r} not in data; available tracers: {available}")
     t_start = pd.Timestamp(f"{int(attrs['year'])}-01-01") if 'year' in attrs else None
 
@@ -119,7 +119,7 @@ def plot_netflux(data, tracer=None, name=None, save_path=None, window=None, kind
             raise ValueError("A date window needs a 'year' attribute")
         return (pd.Timestamp(x) - t_start) / pd.Timedelta(hours=1)
 
-    net, inf, outf = data[f'{p}netflow'], data[f'{p}inflow'], data[f'{p}outflow']
+    net, inf, outf = data[f'{p}netflux'], data[f'{p}influx'], data[f'{p}outflux']
     if window is not None:
         bounds = slice(*[to_hours(x) for x in window])
         net, inf, outf = (v.sel(time=bounds) for v in (net, inf, outf))
@@ -130,7 +130,7 @@ def plot_netflux(data, tracer=None, name=None, save_path=None, window=None, kind
     name = name or attrs.get('name')
     kind = kind or attrs.get('kind')
     prefix = f'{kind} ' if kind else ''
-    title = f'{prefix}{flux_type} Flow into the Area'
+    title = f'{prefix}{flux_type} Flux into the Area'
     title = f'{name}: {title}' if name else title
 
     fig, ax = plt.subplots(figsize=(15, 5), layout='constrained')
@@ -140,7 +140,7 @@ def plot_netflux(data, tracer=None, name=None, save_path=None, window=None, kind
     if outflow:
         ax.plot(hours, -outf.values, color='#1F6FEB', label='Outflow')
     ax.plot(hours, net.values, color='black', label='Net flow')
-    ax.set_ylabel(f"Flow ({unit})\n(+ = inflow, \u2212 = outflow)")
+    ax.set_ylabel(f"Flow ({unit})\n(+ = influx, \u2212 = outflux)")
     ax.set_title(title)
     ax.legend(loc='center left', bbox_to_anchor=(1.01, 0.5), frameon=False)
 
