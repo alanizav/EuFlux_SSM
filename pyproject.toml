@@ -36,7 +36,7 @@ Homepage = "https://github.com/alanizav/EuFlux_SSM"
 version = {attr = "euflux_ssm.__version__"}
 
 [tool.setuptools.packages.find]
-where = ["src"]
+include = ["euflux_ssm*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

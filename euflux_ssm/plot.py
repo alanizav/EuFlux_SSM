@@ -101,7 +101,7 @@ def plot_flux(ds, tracer=None, name=None, save_path=None, window=None, kind=None
     plt.show()
 
 def plot_netflux(data, tracer=None, name=None, save_path=None, window=None, kind=None,
-                 inflow=True, outflow=True):
+                 influx=True, outflux=True):
     """Plot the Dataset returned by net_flow(...): inflow, outflow (drawn negative) and net flow on one axis.
     Pass tracer= to plot a tracer instead of water volume. inflow/outflow switch those lines off."""
     attrs = data.attrs
